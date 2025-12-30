@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ntuma.rw | Your Personal Market Shopper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ntuma-green: #27ae60;
+            --ntuma-dark: #1e1e1e;
+            --ntuma-light: #f4fbf7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; scroll-behavior: smooth; }
+        body { background-color: white; color: var(--ntuma-dark); }
+
+        /* Navigation */
+        header {
+            background: white; padding: 15px 5%; display: flex; 
+            justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 24px; font-weight: 800; color: var(--ntuma-green); }
+
+        /* Hero Sticker Section */
+        .hero {
+            background: linear-gradient(180deg, var(--ntuma-light) 0%, #ffffff 100%);
+            padding: 40px 5%; text-align: center;
+        }
+        .sticker-wrapper {
+            position: relative; display: inline-block; margin-bottom: 20px;
+        }
+        .profile-sticker {
+            width: 220px; height: 260px; object-fit: cover;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            border: 8px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            background: var(--ntuma-green);
+        }
+        .hero h1 { font-size: 32px; font-weight: 800; line-height: 1.1; }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 40px 5%; background: var(--ntuma-light);
+            border-radius: 30px; margin: 20px 5%;
+        }
+        .how-it-works h2 { text-align: center; margin-bottom: 20px; font-size: 22px; }
+        .steps { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .step { background: white; padding: 15px; border-radius: 15px; display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .step-num { background: var(--ntuma-green); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0; }
+
+        /* Intro Text */
+        .about { padding: 40px 7%; font-size: 15px; line-height: 1.7; color: #444; text-align: justify; border-bottom: 1px solid #eee; }
+
+        /* Search & Grid */
+        .section-title { padding: 30px 5% 10px; font-size: 20px; font-weight: 800; }
+        .search-box { padding: 0 5% 20px; }
+        #search {
+            width: 100%; padding: 16px 25px; border-radius: 50px; border: 1px solid #ddd;
+            outline: none; font-size: 16px; background: #fafafa;
+        }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 5% 30px;
+        }
+        .item {
+            background: white; border-radius: 20px; padding: 15px; text-align: center;
+            border: 1px solid #eee; transition: 0.2s;
+        }
+        .item:active { transform: scale(0.95); background: #f0fff4; }
+        .item-emoji { font-size: 40px; margin-bottom: 5px; }
+        .item h4 { font-size: 15px; margin-bottom: 5px; }
+        .add-btn {
+            background: var(--ntuma-green); color: white; border: none;
+            width: 100%; padding: 10px; border-radius: 12px; font-weight: 700; cursor: pointer;
+        }
+
+        /* Floating Order Panel */
+        .order-panel {
+            background: white; border-radius: 30px 30px 0 0;
+            padding: 35px 5%; box-shadow: 0 -10px 40px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--ntuma-green);
+        }
+        .cart-box {
+            background: #f9f9f9; border-radius: 15px; padding: 15px; margin-bottom: 20px;
+            min-height: 60px; display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .tag { background: #e8f5e9; color: #2e7d32; padding: 6px 14px; border-radius: 50px; font-size: 13px; font-weight: 600; border: 1px solid #c8e6c9; }
+        
+        /* Special Request Styling */
+        .special-request-box { margin-bottom: 20px; }
+        .special-request-box label { font-size: 13px; font-weight: 700; margin-bottom: 5px; display: block; color: var(--ntuma-green); }
+        textarea { width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #ddd; background: #fff; font-size: 14px; resize: none; }
+
+        .input-group input {
+            width: 100%; padding: 15px; margin-bottom: 12px; border-radius: 12px;
+            border: 1px solid #ddd; font-size: 15px;
+        }
+
+        .submit-btn {
+            background: #25D366; color: white; border: none; width: 100%;
+            padding: 20px; border-radius: 15px; font-weight: 800; font-size: 18px;
+            cursor: pointer; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        footer { text-align: center; padding: 50px 0; color: #bbb; font-size: 12px; background: #fafafa; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ntuma.rw</div>
+    <div style="font-size: 12px; font-weight: 600;">KIGALI DELIVERY</div>
+</header>
+
+<section class="hero">
+    <div class="sticker-wrapper">
+        <img src="pic1.jpg" alt="Uwiyera Unique" class="profile-sticker">
+    </div>
+    <h1>ONLINE Market <br><span style="color: var(--ntuma-green);">Uwiyera Unique</span></h1>
+</section>
+
+<section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div><strong>Add to List:</strong> Pick items or type special requests.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div><strong>Send Order:</strong> Submit your details via WhatsApp.</div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div><strong>I Shop & Deliver:</strong> I hand-pick fresh veggies and deliver!</div>
+        </div>
+    </div>
+</section>
+
+<div class="about">
+    <strong>Uwiyera Unique</strong> is your trusted personal shopper for all fresh produce in Kigali. In our busy lives, finding time to visit the market and select the best quality vegetables is difficult, but that is where I come in to help you. I visit the best local markets daily to hand-pick every item as if I were shopping for my own kitchen. Whether you need crisp carrots, fresh dodo, or juicy tomatoes, I ensure you get the best price and the highest quality available. My mission is to promote healthy eating by making fresh vegetables accessible to everyone without the stress of market crowds. Why spend hours in the sun when I can do the hard work for you? I handle the selection, the bargaining, and the logistics. Every order is a commitment to your health and convenience. By choosing my service, you are supporting a local Rwandan business dedicated to excellence. I bridge the gap between farm-fresh nutrition and your doorstep. Every vegetable is cleaned and inspected carefully before delivery. From Sukuma Wiki to Bell Peppers, I know where to find the finest crops. Your family deserves the best nutrients to stay strong and healthy. I am more than just a seller; I am your partner in wellness. Let me take the weight off your shoulders and fill your basket with nature’s best. I serve all areas of Kigali with speed and a smile. Order today and experience the difference of personalized market shopping.
+</div>
+
+<div class="section-title">Fresh Vegetables</div>
+<div class="search-box">
+    <input type="text" id="search" placeholder="🔍 Search (e.g. Tomatoes, Garlic)..." onkeyup="filter()">
+</div>
+
+<div class="grid" id="vegGrid">
+    </div>
+
+<section class="order-panel">
+    <h3 style="margin-bottom: 15px;">Your Shopping List</h3>
+    <div id="cartDisplay" class="cart-box">
+        <span style="color:#aaa; font-size:14px;">No items selected yet...</span>
+    </div>
+
+    <div class="special-request-box">
+        <label>Don't see something? Add it here:</label>
+        <textarea id="specialRequest" rows="2" placeholder="e.g. 2kgs of Avocado, Fresh Mint, etc."></textarea>
+    </div>
+
+    <div class="input-group">
+        <input type="text" id="userName" placeholder="Your Full Name">
+        <input type="tel" id="userPhone" placeholder="Phone Number (e.g. 078...)">
+        <input type="text" id="userLoc" placeholder="Delivery Location (Kigali)">
+    </div>
+
+    <button class="submit-btn" onclick="sendOrder()">
+        Send Order to WhatsApp
+    </button>
+</section>
+
+<footer>
+    © 2025 ntuma.rw | Kigali, Rwanda | +250 785 003 188
+</footer>
+
+<script>
+    const inventory = [
+        { name: "Red Tomatoes", icon: "🍅" },
+        { name: "Red Onions", icon: "🧅" },
+        { name: "Carrots", icon: "🥕" },
+        { name: "Irish Potatoes", icon: "🥔" },
+        { name: "Green Pepper", icon: "🫑" },
+        { name: "Cabbage", icon: "🥬" },
+        { name: "Dodo (Amaranth)", icon: "🌿" },
+        { name: "Sukuma Wiki", icon: "🥬" },
+        { name: "Garlic", icon: "🧄" },
+        { name: "Ginger", icon: "🫚" },
+        { name: "Cucumber", icon: "🥒" },
+        { name: "Broccoli", icon: "🥦" },
+        { name: "Eggplant", icon: "🍆" },
+        { name: "Sweet Potato", icon: "🍠" },
+        { name: "Beetroot", icon: "🥔" },
+        { name: "Green Beans", icon: "🎋" },
+        { name: "Cauliflower", icon: "🥦" },
+        { name: "Leeks", icon: "🌱" }
+    ];
+
+    let cart = [];
+
+    function render() {
+        const grid = document.getElementById('vegGrid');
+        grid.innerHTML = inventory.map(item => `
+            <div class="item">
+                <div class="item-emoji">${item.icon}</div>
+                <h4>${item.name}</h4>
+                <button class="add-btn" onclick="addToCart('${item.name}')">Add to List</button>
+            </div>
+        `).join('');
+    }
+
+    function addToCart(name) {
+        if(!cart.includes(name)) {
+            cart.push(name);
+            updateCart();
+        }
+    }
+
+    function updateCart() {
+        const display = document.getElementById('cartDisplay');
+        display.innerHTML = cart.map(i => `<span class="tag">${i}</span>`).join('');
+    }
+
+    function filter() {
+        const query = document.getElementById('search').value.toLowerCase();
+        const items = document.getElementsByClassName('item');
+        Array.from(items).forEach(el => {
+            el.style.display = el.innerText.toLowerCase().includes(query) ? "block" : "none";
+        });
+    }
+
+    function sendOrder() {
+        const name = document.getElementById('userName').value;
+        const phone = document.getElementById('userPhone').value;
+        const loc = document.getElementById('userLoc').value;
+        const special = document.getElementById('specialRequest').value;
+
+        if(!name || (cart.length === 0 && !special)) {
+            alert("Please fill your name and select some items!");
+            return;
+        }
+
+        const orderText = cart.length > 0 ? cart.join(", ") : "None";
+        const msg = `Hello ntuma.rw! %0A%0A*ORDER REQUEST*%0AName: ${name}%0APhone: ${phone}%0ALocation: ${loc}%0A%0A*LIST:* %0A${orderText}%0A%0A*SPECIAL REQUESTS:* %0A${special || "None"}%0A%0APlease let me know the total!`;
+
+        window.open(`https://wa.me/250785003188?text=${msg}`);
+    }
+
+    render();
+</script>
+
+</body>
+</html>
